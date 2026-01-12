@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PH Flag Wallpapers 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0038a8 0%, #ce1126 100%);
+            padding: 1%;
+            min-height: 100vh;
+        }
+
+        header {
+            text-align: center;
+            padding: 8px 0;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            color: #fcd116;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1%;
+            margin-bottom: 60px;
+        }
+
+        .wallpaper-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .wallpaper-card:active {
+            transform: scale(0.97);
+        }
+
+        .wallpaper {
+            width: 100%;
+            aspect-ratio: 9/16;
+            position: relative;
+        }
+
+        .flag-classic {
+            background: linear-gradient(to bottom, #0038a8 50%, #ce1126 50%);
+            position: relative;
+        }
+
+        .flag-classic::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 50% 0 50% 35%;
+            border-color: transparent transparent transparent white;
+        }
+
+        .flag-classic::after {
+            content: '☀';
+            position: absolute;
+            left: 8%;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+            color: #fcd116;
+        }
+
+        .flag-gradient {
+            background: linear-gradient(180deg, #0038a8 0%, #0052d4 35%, #ce1126 65%, #ff1744 100%);
+        }
+
+        .flag-stars {
+            background: linear-gradient(135deg, #0038a8 0%, #ce1126 100%);
+            position: relative;
+        }
+
+        .flag-stars::after {
+            content: '⭐⭐⭐';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2.5rem;
+            letter-spacing: 8px;
+        }
+
+        .flag-modern {
+            background: #0038a8;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .flag-modern::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 40%;
+            background: #ce1126;
+        }
+
+        .flag-modern::after {
+            content: '☀';
+            position: absolute;
+            top: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3rem;
+            color: #fcd116;
+        }
+
+        .flag-minimalist {
+            background: white;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .flag-minimalist .blue-bar {
+            flex: 1;
+            background: #0038a8;
+        }
+
+        .flag-minimalist .red-bar {
+            flex: 1;
+            background: #ce1126;
+        }
+
+        .flag-abstract {
+            background: linear-gradient(45deg, #0038a8 25%, #fcd116 25%, #fcd116 50%, #ce1126 50%, #ce1126 75%, #0038a8 75%);
+            background-size: 40px 40px;
+        }
+
+        .flag-sun-center {
+            background: radial-gradient(circle at center, #fcd116 0%, #fcd116 15%, #0038a8 15%, #0038a8 50%, #ce1126 50%);
+        }
+
+        .flag-stripes {
+            background: repeating-linear-gradient(
+                0deg,
+                #0038a8,
+                #0038a8 20%,
+                #ce1126 20%,
+                #ce1126 40%,
+                white 40%,
+                white 42%
+            );
+        }
+
+        .card-label {
+            padding: 8px;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .download-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 1%;
+        }
+
+        .download-modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .modal-preview {
+            width: 100%;
+            aspect-ratio: 9/16;
+            margin-bottom: 16px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-download {
+            background: #0038a8;
+            color: white;
+        }
+
+        .btn-download:active {
+            background: #002a80;
+        }
+
+        .btn-close {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .btn-close:active {
+            background: #d0d0d0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🇵🇭 Philippine Flag Wallpapers 2026</h1>
+    </header>
+
+    <div class="grid">
+        <div class="wallpaper-card" onclick="openModal(0)">
+            <div class="wallpaper flag-classic"></div>
+            <div class="card-label">Classic Flag</div>
+        </div>
+
+        <div class="wallpaper-card" onclick="openModal(1)">
+            <div class="wallpaper flag-gradient"></div>
+            <div class="card-label">Gradient Blue-Red</div>
+        </div>
+
+        <div class="wallpaper-card" onclick="openModal(2)">
+            <div class="wallpaper flag-stars"></div>
+            <div class="card-label">Three Stars</div>
+        </div>
+
+        <div class="wallpaper-card" onclick="openModal(3)">
+            <div class="wallpaper flag-modern"></div>
+            <div class="card-label">Modern Horizon</div>
+        </div>
+
+        <div class="wallpaper-card" onclick="openModal(4)">
+            <div class="wallpaper flag-minimalist">
+                <div class="blue-bar"></div>
+                <div class="red-bar"></div>
+            </div>
+            <div class="card-label">Minimalist</div>
+        </div>
+
+        <div class="wallpaper-card" onclick="openModal(5)">
+            <div class="wallpaper flag-abstract"></div>
+            <div class="card-label">Abstract Pattern</div>
+        </div>
+
+        <div class="wallpaper-card" onclick="openModal(6)">
+            <div class="wallpaper flag-sun-center"></div>
+            <div class="card-label">Sun Radial</div>
+        </div>
+
+        <div class="wallpaper-card" onclick="openModal(7)">
+            <div class="wallpaper flag-stripes"></div>
+            <div class="card-label">Bold Stripes</div>
+        </div>
+    </div>
+
+    <div class="download-modal" id="modal">
+        <div class="modal-content">
+            <div class="modal-preview" id="preview"></div>
+            <div class="modal-buttons">
+                <button class="btn btn-download" onclick="downloadWallpaper()">Download</button>
+                <button class="btn btn-close" onclick="closeModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentWallpaperIndex = 0;
+
+        const wallpapers = [
+            {
+                name: 'classic',
+                label: 'Classic Flag',
+                draw: (ctx, w, h) => {
+                    ctx.fillStyle = '#0038a8';
+                    ctx.fillRect(0, 0, w, h/2);
+                    ctx.fillStyle = '#ce1126';
+                    ctx.fillRect(0, h/2, w, h/2);
+                    
+                    ctx.fillStyle = 'white';
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    ctx.lineTo(w*0.35, h/2);
+                    ctx.lineTo(0, h);
+                    ctx.closePath();
+                    ctx.fill();
+                    
+                    ctx.font = 'bold 180px Arial';
+                    ctx.fillStyle = '#fcd116';
+                    ctx.fillText('☀', w*0.08, h/2 + 70);
+                }
+            },
+            {
+                name: 'gradient',
+                label: 'Gradient Blue-Red',
+                draw: (ctx, w, h) => {
+                    const grd = ctx.createLinearGradient(0, 0, 0, h);
+                    grd.addColorStop(0, '#0038a8');
+                    grd.addColorStop(0.35, '#0052d4');
+                    grd.addColorStop(0.65, '#ce1126');
+                    grd.addColorStop(1, '#ff1744');
+                    ctx.fillStyle = grd;
+                    ctx.fillRect(0, 0, w, h);
+                }
+            },
+            {
+                name: 'stars',
+                label: 'Three Stars',
+                draw: (ctx, w, h) => {
+                    const grd = ctx.createLinearGradient(0, 0, w, h);
+                    grd.addColorStop(0, '#0038a8');
+                    grd.addColorStop(1, '#ce1126');
+                    ctx.fillStyle = grd;
+                    ctx.fillRect(0, 0, w, h);
+                    
+                    ctx.font = 'bold 200px Arial';
+                    ctx.fillStyle = '#fcd116';
+                    ctx.fillText('⭐', w*0.2, h/2 - 50);
+                    ctx.fillText('⭐', w*0.43, h/2 - 50);
+                    ctx.fillText('⭐', w*0.66, h/2 - 50);
+                }
+            },
+            {
+                name: 'modern',
+                label: 'Modern Horizon',
+                draw: (ctx, w, h) => {
+                    ctx.fillStyle = '#0038a8';
+                    ctx.fillRect(0, 0, w, h*0.6);
+                    ctx.fillStyle = '#ce1126';
+                    ctx.fillRect(0, h*0.6, w, h*0.4);
+                    
+                    ctx.font = 'bold 240px Arial';
+                    ctx.fillStyle = '#fcd116';
+                    ctx.fillText('☀', w*0.38, h*0.25);
+                }
+            },
+            {
+                name: 'minimalist',
+                label: 'Minimalist',
+                draw: (ctx, w, h) => {
+                    ctx.fillStyle = '#0038a8';
+                    ctx.fillRect(0, 0, w, h/2);
+                    ctx.fillStyle = '#ce1126';
+                    ctx.fillRect(0, h/2, w, h/2);
+                }
+            },
+            {
+                name: 'abstract',
+                label: 'Abstract Pattern',
+                draw: (ctx, w, h) => {
+                    const size = 40;
+                    const colors = ['#0038a8', '#fcd116', '#ce1126'];
+                    for (let y = 0; y < h; y += size) {
+                        for (let x = 0; x < w; x += size) {
+                            const idx = (Math.floor(x/size) + Math.floor(y/size)) % 3;
+                            ctx.fillStyle = colors[idx];
+                            ctx.fillRect(x, y, size, size);
+                        }
+                    }
+                }
+            },
+            {
+                name: 'sun-center',
+                label: 'Sun Radial',
+                draw: (ctx, w, h) => {
+                    const grd = ctx.createRadialGradient(w/2, h/2, 0, w/2, h/2, Math.max(w, h)/2);
+                    grd.addColorStop(0, '#fcd116');
+                    grd.addColorStop(0.15, '#fcd116');
+                    grd.addColorStop(0.15, '#0038a8');
+                    grd.addColorStop(0.5, '#0038a8');
+                    grd.addColorStop(0.5, '#ce1126');
+                    grd.addColorStop(1, '#ce1126');
+                    ctx.fillStyle = grd;
+                    ctx.fillRect(0, 0, w, h);
+                }
+            },
+            {
+                name: 'stripes',
+                label: 'Bold Stripes',
+                draw: (ctx, w, h) => {
+                    const stripeHeight = h / 10;
+                    const colors = ['#0038a8', '#0038a8', '#ce1126', '#ce1126', 'white'];
+                    for (let i = 0; i < 10; i++) {
+                        ctx.fillStyle = colors[i % 5];
+                        ctx.fillRect(0, i * stripeHeight, w, stripeHeight);
+                    }
+                }
+            }
+        ];
+
+        function openModal(index) {
+            currentWallpaperIndex = index;
+            const preview = document.getElementById('preview');
+            const wallpaper = wallpapers[index];
+            
+            preview.className = 'modal-preview';
+            preview.style.background = 'white';
+            preview.innerHTML = '';
+            
+            const canvas = document.createElement('canvas');
+            canvas.width = 540;
+            canvas.height = 960;
+            canvas.style.width = '100%';
+            canvas.style.height = '100%';
+            const ctx = canvas.getContext('2d');
+            
+            wallpaper.draw(ctx, canvas.width, canvas.height);
+            
+            preview.appendChild(canvas);
+            document.getElementById('modal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+        }
+
+        function downloadWallpaper() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 1080;
+            canvas.height = 1920;
+            const ctx = canvas.getContext('2d');
+            
+            wallpapers[currentWallpaperIndex].draw(ctx, canvas.width, canvas.height);
+
+            canvas.toBlob((blob) => {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `ph-flag-${wallpapers[currentWallpaperIndex].name}-2026.png`;
+                a.click();
+                URL.revokeObjectURL(url);
+                closeModal();
+            });
+        }
+    </script>
+</body>
+</html>
